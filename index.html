@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio – Daniel Tiyo Dirgantara</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+          crossorigin=""/>
+    
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+            crossorigin=""></script>       
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <img src="data:image/jpeg;base64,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" alt="Profile" class="profile-img">
+            <h1>Daniel Tiyo Dirgantara </h1>
+            <p>Pengangguran Banyak Acara</p>
+            
+            <!-- Contact Info Cards in Hero -->
+            <div class="hero-contact-cards">
+                <div class="hero-contact-item">
+                    <div class="hero-contact-details">
+                        <span class="hero-contact-label">Email</span>
+                        <a href="mailto:tiyodirgantara@email.com" class="hero-contact-link">tiyodirgantaras123@email.com</a>
+                    </div>
+                </div>
+
+                <div class="hero-contact-item">
+                    <div class="hero-contact-details">
+                        <span class="hero-contact-label">Telepon</span>
+                        <a href="tel:+6285895744272" class="hero-contact-link">+62 812-3456-7890</a>
+                    </div>
+                </div>
+                <div class="visitor-counter">
+                    <div class="visitor-label">anda adalah pengunjung ke </div>
+                    <div id="visitorCount" class="Counter-number">0</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2>Tentang Saya</h2>
+            <div class="about-content">
+                <p>
+                    Saya orang Indonesia udah itu aja gak tau mau bilang apa lagi
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills">
+        <div class="container">
+            <h2>Keahlian</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">Makan</div>
+                    <h3>tiap hari makan pokoknya 2-3 kali lah</h3>
+                    <p>dari lahir udah langsung makan </p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">Minum amer</div>
+                    <h3>udah sering minum gara gara galau</h3>
+                    <p>awal minum kelas 12</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">bikin program</div>
+                    <h3>membuat program</h3>
+                    <p>awal belajar 2020</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <div class="map-section">
+        <div id="map"></div>
+    </div>
+            <div class="social-links">
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://twitter.com" target="_blank">Twitter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
